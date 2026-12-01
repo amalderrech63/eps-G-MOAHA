@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "εG-MOAHA: epsilon-grid guided multi-objective artificial hummingbird algorithm"
+version: 1.0.0
+authors:
+  - family-names: Derreche
+    given-names: Amal
+  - family-names: Brahmi
+    given-names: Boualem
+  - family-names: Zouache
+    given-names: Djaafar
+  - family-names: Oukil
+    given-names: Amar
+preferred-citation:
+  type: article
+  title: "A guided multi-objective artificial hummingbird algorithm with an ε-grid archive for multi-criteria portfolio selection"
+  authors:
+    - family-names: Derreche
+      given-names: Amal
+    - family-names: Brahmi
+      given-names: Boualem
+    - family-names: Zouache
+      given-names: Djaafar
+    - family-names: Oukil
+      given-names: Amar
+  journal: "Decisions in Economics and Finance"
+  status: submitted
+  year: 2026
