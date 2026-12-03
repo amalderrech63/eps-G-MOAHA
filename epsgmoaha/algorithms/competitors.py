@@ -234,7 +234,7 @@ def moead(F, LO, HI, D, rng, maxFE=100_000, nPop=100, cap=100, T=20):
             upd = B[i][gy <= gx]; X[upd] = y; C[upd] = fy
             if F.n >= maxFE: break
     C = C[nondominated(C)]
-    while len(C) > cap:                       # same archive size as the others (N = 105 when M = 3)
+    while len(C) > cap:                       # same archive size as the others (N = 91 when M = 3)
         C = np.delete(C, int(np.argmin(_crowd(C))), 0)
     return C
 

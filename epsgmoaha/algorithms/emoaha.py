@@ -5,9 +5,13 @@
       so that the archive holds about `cap` boxes; one solution per box (closest to the box's
       lower corner). Replaces non-dominated archive + DECD.
   L : archive-guided leader. In guided foraging, with probability pL the target is an archive
-      member drawn from the 30% least crowded (largest crowding distance), instead of the
-      visit-table target. The visit table is kept for the other half.
-With E=False, L=False this is exactly zhao_moaha.moaha_zhao.
+      member drawn from the fraction `top` of least crowded members, instead of the visit-table
+      target. The visit table is kept otherwise. With L alone, crowding is measured by the
+      crowding distance (MOAHA+CDL of the ablation study).
+  B : box density used by the leader: number of archive members in the 3^M neighbouring boxes
+      of the epsilon grid (Section 4.3 of the paper); implies the grid archive and the leader.
+The method of the paper, epsG-MOAHA, is E2=True, B=True (see ALGORITHMS in config.py).
+With E=False, L=False this is exactly MOAHA of Zhao et al. (2022).
 """
 import numpy as np
 from .zhao_core import determine_domination, nds_fronts, space_bound, decd

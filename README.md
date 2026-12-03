@@ -31,7 +31,7 @@ python scripts/quick_test.py
 | 3. Build the results tables and the ablation numbers | `python scripts/make_tables.py` | `tables/tab_uf.tex`, `tab_dtlz.tex`, `tab_eng.tex`, `tab_port.tex`, `tab_tri.tex` |
 | 4. Build Fig. 1 and Fig. 7 | `python scripts/make_figures.py` | `figures/` |
 
-The fronts of the portfolio runs of the paper are in `results/fronts_portfolio.zip` (unzip it in `results/`). Step 1 writes the fronts of the other experiments to `results/`; steps 2–4 use them. The engineering reference fronts are rebuilt by step 2. A group of experiments can be run alone, for example `python scripts/run_experiments.py --groups portfolio`. The groups are `benchmarks`, `engineering`, `portfolio`, `tri_portfolio`, `ablation` and `sensitivity`.
+The indicator values of every run of the paper are in `results/metrics_runs.csv`, so steps 3 and 4 can be run directly, without steps 1 and 2. The fronts of the portfolio runs of the paper are in `results/fronts_portfolio.zip` (unzip it in `results/`). Step 1 writes the fronts of the other experiments to `results/`; steps 2–4 use them. The engineering reference fronts are rebuilt by step 2. A group of experiments can be run alone, for example `python scripts/run_experiments.py --groups portfolio`. The groups are `benchmarks`, `engineering`, `portfolio`, `tri_portfolio`, `ablation` and `sensitivity`.
 
 **Settings** (`epsgmoaha/config.py`): 31 runs, population and archive of 100 (91 subproblems for three-objective MOEA/D), a budget of 100,000 objective-vector evaluations, ε₀ = 0.01, τ = 0.3, p_L = 0.5. Every algorithm uses the same seed on a given (problem, run): `seed = 10000 × index(problem) + run`.
 
@@ -65,11 +65,13 @@ scripts/
 examples/
   readable_eps_g_moaha.py a commented version of εG-MOAHA that gives exactly the same results
 data/
-  pf.npz                  UF and DTLZ reference fronts, not included: export them from PlatEMO (one array per problem, e.g. UF1)
+  pf.npz                  UF and DTLZ reference fronts exported from PlatEMO (Tian et al. 2017), one array per problem (e.g. UF1)
   port/                   portfolio instances, efficient frontiers, starting portfolios, turnover reference fronts
 results/
   fronts_portfolio.zip    final fronts of the 31 runs of the five methods on PORT1-PORT7, PORT1-T and PORT6-T
   metrics_portfolio.csv   IGD, HV, Sp and size of these runs
+  metrics_runs.csv        IGD, HV, Sp and size of every run of the paper (all groups); input of make_tables.py
+  reference_fronts/       engineering reference fronts FBT, SRD, DBD, WBD (pooled non-dominated feasible solutions)
   all_results.xlsx        indicator values of every run of the paper, with descriptive statistics and test results
                           (the scripts also write here the fronts of every run and the engineering reference fronts)
 ```

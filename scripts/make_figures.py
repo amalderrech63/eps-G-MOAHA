@@ -13,6 +13,8 @@ import _path  # noqa: F401
 from epsgmoaha import config as ex
 
 COLORS = {'eps_moaha': '#E6001A', 'moaha_zhao': '#0059FF', 'mogwo': '#00B300', 'moead': '#B300D9', 'mopso': '#FF8C00'}
+# marker shapes as in the mean-variance figure, so that colour is not the only cue
+MARKERS = {'eps_moaha': ('o', False), 'moaha_zhao': ('^', True), 'mogwo': ('P', True), 'moead': ('D', False), 'mopso': ('v', False)}
 
 
 def median_run(d, alg, prob):
@@ -74,7 +76,9 @@ def fig_tri(d, out):
             ax = axs[r, c]
             ax.scatter(R[:, i], R[:, j], s=2, color='#C8C8C8', lw=0, zorder=1, label='Reference front' if r == c == 0 else None)
             for a, F in fronts:
-                ax.scatter(F[:, i], F[:, j], s=7, color=COLORS[a], lw=0, alpha=0.9, zorder=2,
+                mk, filled = MARKERS[a]
+                ax.scatter(F[:, i], F[:, j], s=9, marker=mk, zorder=2, alpha=0.9,
+                           facecolors=COLORS[a] if filled else 'none', edgecolors=COLORS[a], lw=0.6,
                            label=ex.PAPER_NAME[a] if r == c == 0 else None)
             ax.set_xlabel(xl); ax.set_ylabel(yl); ax.set_title(f'{ex.PAPER_NAME[pb]}: {tt}')
             ax.grid(color='#E5E5E5', lw=0.5); ax.set_axisbelow(True)
